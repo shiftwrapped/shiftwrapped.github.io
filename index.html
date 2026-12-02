@@ -1,0 +1,342 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Free year-in-review story cards for servers and bartenders. Take the quiz, add your numbers, post your year.">
+<meta property="og:title" content="Shift Wrapped: your year on the floor">
+<meta property="og:description" content="Free story cards for servers and bartenders. Which server are you?">
+<meta property="og:image" content="https://shiftwrapped.github.io/og.png">
+<meta property="og:url" content="https://shiftwrapped.github.io/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#111214">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Shift Wrapped">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232340d8'/%3E%3Ctext x='32' y='45' font-family='Impact,sans-serif' font-size='34' fill='white' text-anchor='middle'%3ESW%3C/text%3E%3C/svg%3E">
+<style>[hidden]{display:none!important}img{max-width:100%}</style>
+<title>Shift Wrapped</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@500;600;700;800&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a fun year-end recap for restaurant workers
+   IDEA the guest check pad: your year rung up on tickets, one bold card per stat
+   PICTURE the story cards themselves, large in a swipeable row, live as answers change
+   COLOUR crisp white page, black header; cards in cobalt, mustard, teal, plum, black, tangerine, mint, sky
+   TYPE Anton display + Archivo text, IBM Plex Mono for ticket lines
+   LAYOUT laptop: black title band, sticky cards row left, quiz and inputs right; phone: title, cards, quiz, inputs */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1012);--ink:light-dark(#111214,#f3f4f6);--soft:light-dark(#5d6168,#a7abb3);--blue:#2340d8;--panel:light-dark(#ffffff,#181a1e);--line:light-dark(#dfe2e7,#2c3036);--field:light-dark(#ffffff,#0f1012);--pick:light-dark(#eef1ff,#1c2340)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 Archivo,"Helvetica Neue",Arial,sans-serif;overflow-x:clip;margin:0}
+.band{padding-block:clamp(24px,4vw,52px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.top{background:#111214;color:#fff;margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 2.2rem)}
+.top .in{max-width:1240px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:12px 32px}
+h1{font:400 clamp(40px,6vw,60px)/1.02 Anton,Impact,sans-serif;margin:0}
+.top p{margin:0;max-width:34em;font-size:17px;color:#d9dce2}
+.work{max-width:1240px;margin:0 auto;display:grid;gap:28px}
+@media(min-width:900px){.work{grid-template-columns:minmax(0,1fr) 400px;gap:40px;align-items:start}.cards{position:sticky;top:16px}}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px}
+.bar p{margin:0;color:var(--soft);font-size:15px}
+.nav{display:flex;gap:8px}
+button{font:700 16px Archivo,Arial,sans-serif;border-radius:999px;border:2px solid var(--ink);background:transparent;color:var(--ink);min-height:44px;padding:0 18px;cursor:pointer}
+button:hover{background:color-mix(in srgb,var(--ink) 8%,transparent)}
+button:active{transform:translateY(1px)}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.nav button{width:44px;padding:0}
+.deck{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px;scrollbar-width:thin}
+.slide{flex:0 0 auto;width:clamp(210px,24vw,290px);scroll-snap-align:start;margin:0}
+.slide img{display:block;width:100%;aspect-ratio:9/16;border-radius:18px;background:var(--line);-webkit-touch-callout:default}
+.hint{margin:6px 0 0;font-size:15px;color:var(--soft)}
+.side{display:grid;gap:18px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:20px}
+.panel h2{font:400 28px/1.1 Anton,Impact,sans-serif;margin:0 0 4px}
+.note{margin:0 0 14px;font-size:14px;color:var(--soft)}
+.prog{font-size:14px;font-weight:700;color:var(--soft);margin:0 0 6px}
+.q{font:700 20px/1.3 Archivo,Arial,sans-serif;margin:0 0 12px}
+.opts{display:grid;gap:8px}
+.opts button{border-radius:12px;border:1.5px solid var(--line);text-align:left;font-weight:600;padding:10px 14px;line-height:1.3}
+.opts button.on{border-color:var(--blue);background:var(--pick)}
+.result{font:400 26px/1.1 Anton,Impact,sans-serif;margin:4px 0 10px}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 12px}
+.full{grid-column:1/-1}
+label{display:grid;gap:5px;font-size:14px;font-weight:700;align-content:start}
+label small{font-weight:500;color:var(--soft);font-size:13px;line-height:1.35}
+input,select{font:500 16px Archivo,Arial,sans-serif;color:var(--ink);background:var(--field);border:1.5px solid var(--line);border-radius:10px;min-height:44px;padding:0 12px;width:100%}
+.check{display:flex;align-items:center;gap:10px;font-size:15px}
+.check input{width:22px;min-height:22px;accent-color:var(--blue)}
+details{border-top:1px solid var(--line);margin-top:16px;padding-top:12px}
+summary{cursor:pointer;font-weight:700;font-size:15px}
+.go{background:var(--blue);border-color:var(--blue);color:#fff}
+.how{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(15em,1fr));gap:20px 32px;border-top:1px solid var(--line)}
+.how h3{font:400 24px/1.1 Anton,Impact,sans-serif;margin:0 0 6px}
+.how p{margin:0;color:var(--soft)}
+@media(max-width:600px){.slide{width:72vw}.grid{gap:12px 10px}}
+</style>
+</head>
+<body>
+<header class="band top"><div class="in">
+  <h1>Shift Wrapped</h1>
+  <p>Your year on the floor, rung up as story cards. Take the quiz, add your real numbers, then save the cards and post them.</p>
+</div></header>
+
+<main class="band work">
+  <section class="cards" id="cards" aria-label="Your cards">
+    <div class="bar"><p id="count">Loading your cards…</p><div class="nav"><button id="prev" type="button" aria-label="Previous card">←</button><button id="next" type="button" aria-label="Next card">→</button></div></div>
+    <div class="deck" id="deck" tabindex="0" aria-label="Story cards, scroll sideways"></div>
+    <div class="row"><button class="go" id="saveall" type="button">Save my cards</button><button id="copylink" type="button">Copy link for your story</button></div>
+    <p class="hint" id="msg" aria-live="polite">Or press and hold any card to save just that one.</p>
+  </section>
+
+  <div class="side">
+    <section class="panel" aria-label="Quiz">
+      <h2>Which server are you?</h2>
+      <div id="quiz"></div>
+    </section>
+
+    <form class="panel" id="f" autocomplete="off">
+      <h2>Your year in numbers</h2>
+      <p class="note">Sample numbers shown. Real ones beat guesses, and each box says where to find yours.</p>
+      <div class="grid">
+        <label>First name<input id="name" maxlength="16" placeholder="Optional"></label>
+        <label>You work as<select id="role"></select></label>
+        <label class="full">Hours worked this year<input id="ytdhours" type="number" min="0" max="5000" step="1" inputmode="numeric" placeholder="From your paystub"><small>Your latest paystub shows year-to-date hours. Blank? We estimate from the boxes below.</small></label>
+        <label>Shifts a week<input id="spw" type="number" min="0.5" max="14" step="0.5" inputmode="decimal"></label>
+        <label>Hours a shift<input id="hrs" type="number" min="1" max="16" step="0.5" inputmode="decimal"></label>
+        <label>Weeks worked<input id="weeks" type="number" min="1" max="52" step="1" inputmode="numeric"></label>
+        <label>Doubles picked up<input id="doubles" type="number" min="0" max="365" step="1" inputmode="numeric"></label>
+        <label class="full">Average daily steps<input id="steps" type="number" min="0" max="60000" step="1" inputmode="numeric" placeholder="From the Health app"><small>iPhone: Health app, Steps, then the Y tab shows your daily average for the year. Blank? We estimate your on-shift miles.</small></label>
+        <label>Best shift<select id="best"></select></label>
+        <label>Busiest month<select id="month"></select></label>
+      </div>
+      <details open>
+        <summary>Hall of fame and shame</summary>
+        <p class="note">Nicknames only, never real names.</p>
+        <div class="grid">
+          <label class="full">Best tipper of the year<input id="fame" maxlength="90"></label>
+          <label class="full">Worst customer of the year<input id="shame" maxlength="90"></label>
+          <label class="full">Weirdest request<input id="weird" maxlength="70"></label>
+        </div>
+      </details>
+      <details>
+        <summary>Tips card (off unless you add it)</summary>
+        <div class="grid" style="margin-top:12px">
+          <label class="check full"><input id="money" type="checkbox"> Add a tips card</label>
+          <label>Tips this year<input id="ytdtips" type="number" min="0" max="500000" step="1" inputmode="numeric" placeholder="Paystub YTD"><small>Or leave blank and use tips a shift.</small></label>
+          <label>Tips a shift<input id="tips" type="number" min="0" max="5000" step="1" inputmode="numeric"></label>
+          <label class="full">Best night ($)<input id="bestnight" type="number" min="0" max="20000" step="1" inputmode="numeric"></label>
+        </div>
+      </details>
+      <div class="row"><button class="go" id="see" type="button">See my cards</button><button id="reset" type="button">Reset to sample</button></div>
+    </form>
+  </div>
+</main>
+
+<section class="band how" aria-label="How to share">
+  <div><h3>Save the cards</h3><p>Tap Save my cards and add them to your photos. They're sized for stories.</p></div>
+  <div><h3>Post with a link</h3><p>Copy the link, add the cards to your story, and drop a link sticker so your coworkers can make their own.</p></div>
+  <div><h3>Tag your crew</h3><p>Who's the Closer? Who's the Floor Parent? Your answers stay on your phone and are never sent anywhere.</p></div>
+</section>
+
+<script>
+{
+const CONFIG={
+  site:'shiftwrapped.github.io',
+  link:'https://shiftwrapped.github.io',
+  roles:['Server','Bartender','Server and bartender','Busser','Barback','Host'],
+  shifts:['Friday night','Saturday night','Sunday brunch','Weekday lunch','Late-night close','Holiday rush'],
+  sample:{name:'Maria',role:'Server',ytdhours:'',spw:5,hrs:6.5,weeks:48,doubles:26,steps:'',best:'Saturday night',month:'December',
+    fame:'Table 9 dad. $100 on a $38 check, said Merry Christmas.',shame:'The "I know the owner" guy. Sent a steak back three times, tipped in coins.',weird:'Can I get the salad, but warm?',
+    money:false,ytdtips:'',tips:145,bestnight:610,answers:[1,2,0,0,2,0]},
+  types:{
+    closer:{name:'The Closer',line:'Last table, last call, last one out. You lock the door on the night.'},
+    regular:{name:'The Regular Magnet',line:'They ask for your section by name. Some of them come back just for you.'},
+    dragon:{name:'The Double-Shift Dragon',line:'You pick up when everyone else calls out. The schedule bends around you.'},
+    calm:{name:'The Calm in the Weeds',line:'Triple sat, kitchen down, POS frozen. You did not blink.'},
+    upsell:{name:'The Upsell Artist',line:'Somehow every table got dessert. And a second round.'},
+    brunch:{name:'The Brunch Whisperer',line:'Mimosas, strollers and a 14-top at 11. You smiled through all of it.'},
+    parent:{name:'The Floor Parent',line:'You trained half the staff and still ran your own section.'},
+    rail:{name:'The Rail Commander',line:'Six tickets, three tabs, one shaker. Nobody waits long on your watch.'}
+  },
+  quiz:[
+    {q:'A 12-top walks in 10 minutes before close. You…',a:[['Seat them. I was staying till 1 anyway.','closer'],['Already know half of them by name.','regular'],['Pitch dessert and a round of shots.','upsell'],["Fine. I've been triple sat worse.",'calm']]},
+    {q:'Someone calls out on a Saturday. You…',a:[['Text the manager before they ask: I got it.','dragon'],['Cover it and walk the new kid through theirs.','parent'],["Take it if it's brunch. I love the chaos.",'brunch'],["Can't move. I'm the one behind the bar.",'rail']]},
+    {q:'Your best skill?',a:[["Remembering everyone's usual",'regular'],['Never looking stressed','calm'],['Clearing a six-ticket rail in four minutes','rail'],['Turning a $30 check into a $90 check','upsell']]},
+    {q:'Pick your shift.',a:[['Sunday brunch, mimosas flowing','brunch'],['Late-night close','closer'],['Any shift. All the shifts.','dragon'],["The one where I'm training someone",'parent']]},
+    {q:'Your crew calls you…',a:[['Mom or Dad','parent'],['The machine','dragon'],['The mayor','regular'],['Sunshine','brunch']]},
+    {q:'The kitchen 86es the special mid-rush. You…',a:[['Sell the next best thing. Check goes up anyway.','upsell'],['Deep breath, tell every table, keep moving.','calm'],["I'll sort it out. I'm here till lock-up.",'closer'],['Turn it into a drink special.','rail']]}
+  ],
+  cta:{kicker:'One more thing',head:'Your tips may be deductible.',body:'A new federal deduction covers qualified tips on 2025 to 2028 returns, up to set limits. See if you qualify and estimate yours:',label:'Tips & Overtime Tracker',url:'shiftwrapped.github.io/tracker',fine:'Estimates only. Not tax advice.'}
+};
+const MONTHS=['January','February','March','April','May','June','July','August','September','October','November','December'];
+const $=id=>document.getElementById(id);
+const fill=(id,list)=>{$(id).innerHTML=list.map(v=>`<option>${v}</option>`).join('')};
+fill('role',CONFIG.roles);fill('best',CONFIG.shifts);fill('month',MONTHS);
+const FIELDS=['name','role','ytdhours','spw','hrs','weeks','doubles','steps','best','month','fame','shame','weird','ytdtips','tips','bestnight'];
+let answers=[],qAt=0,sampleQuiz=true;
+const KEY='shiftwrapped-v2';
+function save(){try{const s={answers,sampleQuiz,money:$('money').checked};FIELDS.forEach(k=>s[k]=$(k).value);localStorage.setItem(KEY,JSON.stringify(s))}catch(e){}}
+function load(s){FIELDS.forEach(k=>{$(k).value=s[k]??''});$('money').checked=!!s.money;answers=(s.answers||[]).slice();sampleQuiz=s.sampleQuiz!==false;qAt=answers.length>=CONFIG.quiz.length?CONFIG.quiz.length:answers.length}
+const num=(id,lo,hi,def)=>{const v=parseFloat($(id).value);return isFinite(v)?Math.min(hi,Math.max(lo,v)):def};
+function pickType(role){
+  const score={};answers.forEach((a,k)=>{const t=CONFIG.quiz[k]&&CONFIG.quiz[k].a[a];if(t)score[t[1]]=(score[t[1]]||0)+1+k*0.01});
+  let best=Object.keys(score).sort((x,y)=>score[y]-score[x])[0];
+  if(!best)best=/bartender|barback/i.test(role)?'rail':'regular';
+  return CONFIG.types[best];
+}
+function dayOfYear(){const n=new Date();return Math.min(365,Math.max(1,Math.round((n-new Date(n.getFullYear(),0,1))/864e5)))}
+function read(){
+  const d={name:$('name').value.trim().slice(0,16),role:$('role').value,best:$('best').value,month:$('month').value,money:$('money').checked,
+    spw:num('spw',0.5,14,5),hrs:num('hrs',1,16,6),weeks:num('weeks',1,52,48),doubles:Math.round(num('doubles',0,365,0)),
+    ytdhours:num('ytdhours',0,5000,0),steps:num('steps',0,60000,0),ytdtips:num('ytdtips',0,500000,0),tips:num('tips',0,5000,0),bestnight:Math.round(num('bestnight',0,20000,0)),
+    fame:$('fame').value.trim(),shame:$('shame').value.trim(),weird:$('weird').value.trim()};
+  d.shifts=Math.round(d.spw*d.weeks);
+  d.hoursReal=d.ytdhours>0;d.hours=Math.round(d.hoursReal?d.ytdhours:d.shifts*d.hrs);d.days=Math.round(d.hours/24);
+  d.stepsReal=d.steps>0;d.miles=Math.round(d.stepsReal?d.steps*dayOfYear()/2100:d.hours*1800/2100);d.marathons=Math.max(1,Math.round(d.miles/26.2));
+  d.total=Math.round(d.ytdtips>0?d.ytdtips:d.shifts*d.tips);
+  d.type=pickType(d.role);
+  return d;
+}
+const fmt=n=>Math.round(n).toLocaleString('en-US');
+
+const W=1080,H=1920,M=90,WHITE='#ffffff',INK='#111214';
+const cv=document.createElement('canvas');cv.width=W;cv.height=H;const c=cv.getContext('2d');
+const F={big:'Anton, Impact, "Arial Narrow Bold", sans-serif',txt:'Archivo, "Helvetica Neue", Arial, sans-serif',mono:'"IBM Plex Mono", Menlo, Consolas, monospace'};
+function set(font,color,align){c.font=font;c.fillStyle=color;c.textAlign=align||'left'}
+function lines(s,font,maxW){c.font=font;const out=[];let cur='';for(const w of String(s).split(' ')){const t=cur?cur+' '+w:w;if(c.measureText(t).width>maxW&&cur){out.push(cur);cur=w}else cur=t}if(cur)out.push(cur);return out}
+function big(s,y,max,color){let z=max;c.font=`${z}px ${F.big}`;while(c.measureText(s).width>W-2*M&&z>60){z-=4;c.font=`${z}px ${F.big}`}set(`${z}px ${F.big}`,color);c.fillText(s,M,y);return z}
+function bigWrap(s,y,max,color,maxLines){let z=max,ls;for(;z>56;z-=6){const font=`${z}px ${F.big}`;ls=lines(s,font,W-2*M);if(ls.length<=(maxLines||3)&&ls.every(l=>{c.font=font;return c.measureText(l).width<=W-2*M}))break}set(`${z}px ${F.big}`,color);ls.forEach((l,k)=>c.fillText(l,M,y+k*z*1.04));return y+(ls.length-1)*z*1.04}
+function para(s,y,size,weight,color,maxW,x){const font=`${weight} ${size}px ${F.txt}`;const ls=lines(s,font,maxW||W-2*M);set(font,color);ls.forEach((l,k)=>c.fillText(l,x||M,y+k*size*1.28));return y+(ls.length-1)*size*1.28}
+function chrome(i,n,bg,ink){c.fillStyle=bg;c.fillRect(0,0,W,H);set(`800 40px ${F.txt}`,ink);c.fillText('Shift Wrapped',M,140);set(`700 36px ${F.txt}`,ink,'right');c.fillText(`${i} / ${n}`,W-M,140);c.globalAlpha=.35;c.fillStyle=ink;c.fillRect(M,H-160,W-2*M,3);c.globalAlpha=1;set(`600 36px ${F.txt}`,ink);c.fillText(`Make yours free · ${CONFIG.site}`,M,H-92)}
+function slip(x,y,w,h){c.beginPath();c.moveTo(x,y);c.lineTo(x+w,y);c.lineTo(x+w,y+h);for(let zx=x+w;zx>x;zx-=30){c.lineTo(zx-15,y+h+16);c.lineTo(Math.max(x,zx-30),y+h)}c.closePath()}
+function paper(x,y,w,h){c.fillStyle='rgba(0,0,0,.24)';slip(x+16,y+20,w,h);c.fill();c.fillStyle=WHITE;slip(x,y,w,h);c.fill()}
+function ticket(y,rows,accent){
+  const x=M,w=W-2*M,rh=76,head=104,h=head+rows.length*rh+30;paper(x,y,w,h);
+  set(`800 40px ${F.txt}`,accent);c.fillText('Guest check',x+40,y+66);
+  set(`600 32px ${F.mono}`,INK,'right');c.fillText('No. 2026',x+w-40,y+64);
+  c.fillStyle=accent;c.fillRect(x+40,y+head-16,w-80,5);
+  rows.forEach((r,k)=>{const yy=y+head+k*rh+50;
+    c.fillStyle='rgba(30,60,120,.18)';c.fillRect(x+40,yy+22,w-80,2);
+    set(`500 34px ${F.mono}`,INK);c.fillText(r[0],x+40,yy);const lw=c.measureText(r[0]).width;
+    set(`600 34px ${F.mono}`,INK,'right');const v=String(r[1]);c.fillText(v,x+w-40,yy);const vw=c.measureText(v).width;
+    c.fillStyle='rgba(17,18,20,.45)';for(let dx=x+40+lw+18;dx<x+w-40-vw-14;dx+=16)c.fillRect(dx,yy-8,4,4)});
+  return y+h+16;
+}
+function note(y,label,text,accent){
+  const x=M,w=W-2*M,font=`600 48px ${F.txt}`,ls=lines(text,font,w-80),h=100+ls.length*62+24;paper(x,y,w,h);
+  set(`800 40px ${F.txt}`,accent);c.fillText(label,x+40,y+64);c.fillStyle=accent;c.fillRect(x+40,y+84,w-80,5);
+  set(font,INK);ls.forEach((l,k)=>c.fillText(l,x+40,y+150+k*62));return y+h+60;
+}
+function plate(x,y,tint){c.fillStyle='rgba(0,0,0,.25)';c.beginPath();c.arc(x+8,y+12,64,0,7);c.fill();c.fillStyle=WHITE;c.beginPath();c.arc(x,y,64,0,7);c.fill();c.strokeStyle=tint;c.lineWidth=5;c.beginPath();c.arc(x,y,42,0,7);c.stroke()}
+function stamp(x,y,ink){c.save();c.translate(x,y);c.rotate(-.2);c.strokeStyle=ink;c.lineWidth=10;c.beginPath();c.arc(0,0,150,0,7);c.stroke();c.lineWidth=4;c.beginPath();c.arc(0,0,124,0,7);c.stroke();set(`800 44px ${F.txt}`,ink,'center');c.fillText('Certified',0,-14);set(`76px ${F.big}`,ink,'center');c.fillText('2026',0,74);c.restore()}
+
+const CARDS={
+  cover(d,i,n){const bg='#2340d8';chrome(i,n,bg,WHITE);big('My 2026',470,300,WHITE);big('in shifts',780,300,WHITE);
+    const role=d.role.toLowerCase();para(d.name?`${d.name}'s year as a ${role}`:`A year as a ${role}`,890,58,700,WHITE);
+    const y=ticket(1000,[['Shifts worked',fmt(d.shifts)],['Hours on the clock',fmt(d.hours)],['Best shift',d.best],['Busiest month',d.month]],bg);
+    set(`800 56px ${F.txt}`,WHITE);c.fillText('Swipe for the rest →',M,Math.min(y+110,H-230));
+    return `My 2026 in shifts. ${fmt(d.shifts)} shifts, best shift ${d.best}.`},
+  hours(d,i,n){chrome(i,n,'#f4b400',INK);para('You spent',360,64,800,INK);big(fmt(d.hours),730,400,INK);big('hours on the clock',940,150,INK);
+    const y=para(`That's ${fmt(d.days)} full days, around the clock.`,1065,58,700,INK);
+    ticket(y+110,[['Shifts',fmt(d.shifts)],['Doubles',fmt(d.doubles)],['Counted from',d.hoursReal?'Paystub':'Estimate']],'#8a6400');
+    return `${fmt(d.hours)} hours on the clock, ${fmt(d.days)} full days.`},
+  miles(d,i,n){const bg='#0d5c63';chrome(i,n,bg,WHITE);para(d.stepsReal?'Your phone counted about':'Your feet covered about',360,60,800,WHITE);big(fmt(d.miles),730,400,WHITE);big('miles',955,160,WHITE);
+    para(`That's ${fmt(d.marathons)} marathon${d.marathons===1?'':'s'}${d.stepsReal?' this year.':', with your hands full.'}`,1080,58,700,WHITE);
+    c.save();c.strokeStyle=WHITE;c.lineWidth=12;c.lineCap='round';c.setLineDash([2,30]);c.beginPath();
+    for(let t=0;t<=1.001;t+=.01){const x=M+t*(W-2*M),y=1440+Math.sin(t*Math.PI*3)*110;t?c.lineTo(x,y):c.moveTo(x,y)}c.stroke();c.restore();
+    [.17,.5,.83].forEach(t=>plate(M+t*(W-2*M),1440+Math.sin(t*Math.PI*3)*110,bg));
+    set(`500 36px ${F.txt}`,WHITE);c.fillText(d.stepsReal?`From the Health app: ${fmt(d.steps)} steps a day.`:'Estimate: about 1,800 steps an hour on shift.',M,H-220);
+    return `About ${fmt(d.miles)} miles, ${fmt(d.marathons)} marathons.`},
+  shift(d,i,n){const bg='#5b2a86';chrome(i,n,bg,WHITE);para('Your money shift',360,60,800,WHITE);
+    let y=bigWrap(d.best,640,300,WHITE);y=para(`Busiest month: ${d.month}.`,y+120,58,700,WHITE);
+    ticket(y+100,[['Best shift',d.best],['Busiest month',d.month],['Doubles picked up',fmt(d.doubles)]],bg);
+    return `Money shift: ${d.best}. Busiest month: ${d.month}.`},
+  type(d,i,n){const gold='#ffc533';chrome(i,n,INK,WHITE);para('Your shift personality',360,60,800,WHITE);
+    let y=bigWrap(d.type.name,580,200,gold);para(d.type.line,y+120,54,500,WHITE);
+    stamp(W-250,H-430,gold);set(`800 58px ${F.txt}`,gold);c.fillText('Tag your crew.',M,H-330);c.fillText('Which one are they?',M,H-256);
+    return `${d.type.name}. ${d.type.line}`},
+  fame(d,i,n){const bg='#ff7a1a';chrome(i,n,bg,INK);para('2026 awards',360,60,800,INK);
+    let y=bigWrap('The best and the worst',560,170,INK,2)+90;
+    if(d.fame)y=note(y,'Hall of fame',d.fame,'#c25400');
+    if(d.shame)note(y,'Hall of shame',d.shame,INK);
+    set(`500 36px ${F.txt}`,INK);c.fillText('Names changed to protect the guilty.',M,H-220);
+    return `Hall of fame: ${d.fame}. Hall of shame: ${d.shame}.`},
+  weird(d,i,n){chrome(i,n,'#bfe8cf',INK);para('Weirdest request of 2026',360,60,800,INK);
+    const y=bigWrap(`“${d.weird}”`,620,200,INK,4);para('Yes, someone really asked.',y+130,58,700,INK);
+    return `Weirdest request: ${d.weird}`},
+  money(d,i,n){chrome(i,n,'#9fd3ff',INK);para('You took home',360,64,800,INK);big('$'+fmt(d.total),730,400,INK);big('in tips',955,160,INK);
+    const y=para(`Best night: $${fmt(d.bestnight)}.`,1080,58,700,INK);
+    ticket(y+110,[['Tips this year',`$${fmt(d.total)}`],['Shifts',fmt(d.shifts)],['Best night',`$${fmt(d.bestnight)}`]],'#1f5fa8');
+    return `$${fmt(d.total)} in tips. Best night $${fmt(d.bestnight)}.`},
+  cta(d,i,n){const blue='#2340d8',k=CONFIG.cta;chrome(i,n,WHITE,INK);para(k.kicker,360,60,800,INK);
+    let y=bigWrap(k.head,600,220,blue);y=para(k.body,y+120,50,500,INK);
+    const by=y+80;c.fillStyle=blue;c.beginPath();c.roundRect(M,by,W-2*M,200,28);c.fill();
+    set(`800 50px ${F.txt}`,WHITE);c.fillText(k.label,M+44,by+86);set(`600 34px ${F.mono}`,WHITE);c.fillText(k.url,M+44,by+150);
+    set(`500 36px ${F.txt}`,INK);c.fillText(k.fine,M,H-220);
+    return `${k.head} ${k.label}: ${k.url}`}
+};
+
+const deck=$('deck');let busy=false,again=false,timer;
+async function render(){
+  if(busy){again=true;return}busy=true;
+  try{await Promise.race([Promise.all(['100px Anton','800 40px Archivo','600 40px Archivo','500 40px Archivo','600 34px "IBM Plex Mono"'].map(f=>document.fonts.load(f))),new Promise(r=>setTimeout(r,2500))])}catch(e){}
+  const d=read();
+  const order=['cover','hours','miles','shift','type'].concat(d.fame||d.shame?['fame']:[],d.weird?['weird']:[],d.money?['money']:[],['cta']);
+  const keep=deck.scrollLeft;
+  deck.innerHTML=order.map(()=>'<figure class="slide"><img alt=""></figure>').join('');
+  const imgs=deck.querySelectorAll('img');
+  order.forEach((k,j)=>{c.setLineDash([]);const alt=CARDS[k](d,j+1,order.length);imgs[j].src=cv.toDataURL('image/png');imgs[j].alt=`Card ${j+1}: ${alt}`});
+  deck.scrollLeft=keep;
+  $('count').textContent=`${order.length} cards · ${d.type.name}${sampleQuiz?' (sample answers)':''}`;
+  save();busy=false;if(again){again=false;render()}
+}
+const soon=()=>{clearTimeout(timer);timer=setTimeout(render,180)};
+const track=n=>{try{if(window.umami)window.umami.track(n)}catch(e){}};
+let made=false;const madeOnce=()=>{if(!made){made=true;track('cards-made')}};
+const say=t=>{$('msg').textContent=t};
+async function saveAll(){
+  track('save-tap');
+  try{
+    const imgs=[...deck.querySelectorAll('img')];
+    const files=await Promise.all(imgs.map((im,i)=>fetch(im.src).then(r=>r.blob()).then(b=>new File([b],`shift-wrapped-${i+1}.png`,{type:'image/png'}))));
+    if(navigator.canShare&&navigator.canShare({files})){try{await navigator.share({files});say('Saved. Now add them to your story.');return}catch(e){if(e.name==='AbortError')return}}
+    files.forEach(f=>{const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=f.name;document.body.appendChild(a);a.click();a.remove()});
+    say('Saved to your downloads. On a phone, you can also press and hold a card.');
+  }catch(e){say('Press and hold each card to save it to your photos.')}
+}
+async function copyLink(){
+  track('copy-link');
+  try{await navigator.clipboard.writeText(CONFIG.link);say('Link copied. Paste it into a link sticker on your story.')}
+  catch(e){say(`Copy this link for your story: ${CONFIG.site}`)}
+}
+$('saveall').addEventListener('click',saveAll);$('copylink').addEventListener('click',copyLink);
+
+function drawQuiz(){
+  const box=$('quiz'),N=CONFIG.quiz.length;
+  if(qAt>=N){const t=pickType($('role').value);
+    box.innerHTML=`<p class="prog">${sampleQuiz?'Sample result. Take the quiz for yours.':'Your result'}</p><p class="result"></p><p class="note"></p><div class="row"><button class="go" id="retake" type="button">${sampleQuiz?'Take the quiz':'Retake the quiz'}</button></div>`;
+    box.querySelector('.result').textContent=t.name;box.querySelector('.note').textContent=t.line;
+    $('retake').onclick=()=>{answers=[];qAt=0;sampleQuiz=false;drawQuiz()};return}
+  const item=CONFIG.quiz[qAt];
+  box.innerHTML=`<p class="prog">Question ${qAt+1} of ${N}</p><p class="q"></p><div class="opts"></div>${qAt?'<div class="row"><button id="back" type="button">Back</button></div>':''}`;
+  box.querySelector('.q').textContent=item.q;
+  const opts=box.querySelector('.opts');
+  item.a.forEach((a,j)=>{const b=document.createElement('button');b.type='button';b.textContent=a[0];if(answers[qAt]===j)b.className='on';
+    b.onclick=async()=>{answers[qAt]=j;answers.length=qAt+1;qAt++;drawQuiz();if(qAt>=N){track('quiz-finished');madeOnce();await render();const s=deck.children[4];if(s){$('cards').scrollIntoView({behavior:'smooth',block:'start'});deck.scrollTo({left:s.offsetLeft-deck.offsetLeft,behavior:'smooth'})}}};opts.appendChild(b)});
+  const back=$('back');if(back)back.onclick=()=>{qAt--;drawQuiz()};
+}
+
+$('f').addEventListener('input',()=>{madeOnce();soon()});
+$('f').addEventListener('submit',e=>e.preventDefault());
+$('reset').addEventListener('click',()=>{load(CONFIG.sample);drawQuiz();render()});
+$('see').addEventListener('click',()=>{render();$('cards').scrollIntoView({behavior:'smooth',block:'start'})});
+const step=dir=>{const s=deck.querySelector('.slide');if(s)deck.scrollBy({left:dir*(s.offsetWidth+16),behavior:'smooth'})};
+$('prev').addEventListener('click',()=>step(-1));$('next').addEventListener('click',()=>step(1));
+deck.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();step(1)}if(e.key==='ArrowLeft'){e.preventDefault();step(-1)}});
+let saved=null;try{saved=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){}
+load(saved&&typeof saved==='object'?Object.assign({},CONFIG.sample,saved):CONFIG.sample);drawQuiz();render();
+}
+</script>
+</body>
+</html>
