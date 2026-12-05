@@ -1,0 +1,24 @@
+# Shift Wrapped
+
+Live at **https://shiftwrapped.app** (Cloudflare Pages project `shiftwrapped`).
+
+## Redeploy
+
+From this folder, run:
+
+```bash
+rm -rf dist && mkdir dist && cp -R index.html og.png tracker dist/ && npx wrangler pages deploy dist --project-name shiftwrapped --branch main
+```
+
+This copies only the site files (`index.html`, `og.png`, `tracker/`) into `dist/`, so `.git`, this README and other extra files don't get published. A plain `npx wrangler pages deploy . --project-name shiftwrapped` also works, but it publishes this README too.
+
+If Wrangler says you're signed out, run `npx wrangler login` first.
+
+## GitHub Pages only forwards now
+
+`shiftwrapped.github.io` is still switched on, but only so old links keep working:
+
+- `index.html` starts with a script that sends any `*.github.io` visit to the same path on `https://shiftwrapped.app`. On shiftwrapped.app the script does nothing.
+- `tracker/` forwards to the Gumroad page by itself on either host.
+
+Don't turn off GitHub Pages or delete this repo. Old links would stop working. Push changes here as well as deploying them, so both hosts serve the same files.
