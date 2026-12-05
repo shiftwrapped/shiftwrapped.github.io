@@ -2,6 +2,8 @@
 
 Live at **https://shiftwrapped.app** (Cloudflare Pages project `shiftwrapped`).
 
+`www.shiftwrapped.app` sends visitors to the root domain with a 301, keeping the path and query. It's done by the "www to root" redirect rule in the Cloudflare dashboard (shiftwrapped.app → Rules → Redirect Rules), not by Pages.
+
 ## Redeploy
 
 From this folder, run:
