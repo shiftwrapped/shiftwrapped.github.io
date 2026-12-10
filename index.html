@@ -10,7 +10,7 @@
 <meta property="og:image" content="https://shiftwrapped.app/og.png">
 <meta property="og:url" content="https://shiftwrapped.app/">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#111214">
+<meta name="theme-color" content="#0a0c1c">
 <script defer src="https://cloud.umami.is/script.js" data-website-id="20946a9f-9573-4d21-a844-48ee85addf4a"></script>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Shift Wrapped">
@@ -21,7 +21,7 @@
 <style>[hidden]{display:none!important}img{max-width:100%}</style>
 <title>Shift Wrapped</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@500;600;700;800&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo+Black&family=Archivo:wght@500;600;700;800&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
 <style>
 /* VOICE occasion: a fun year-end recap for restaurant workers
    IDEA the guest check pad: your year rung up on tickets, one bold card per stat
@@ -35,8 +35,11 @@
 *{box-sizing:border-box;min-width:0}
 body{background:var(--bg);color:var(--ink);font:16px/1.5 Archivo,"Helvetica Neue",Arial,sans-serif;overflow-x:clip;margin:0}
 .band{padding-block:clamp(24px,4vw,52px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
-.top{background:#111214;color:#fff;margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 2.2rem)}
-.top .in{max-width:1240px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:12px 32px}
+.top{background:#0a0c1c;color:#fff;position:relative;overflow:hidden;margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 2.2rem)}
+.top::before{content:"";position:absolute;inset:-60%;background:radial-gradient(circle at 25% 35%,rgba(255,140,30,.55),transparent 32%),radial-gradient(circle at 75% 25%,rgba(214,40,140,.5),transparent 34%),radial-gradient(circle at 60% 75%,rgba(40,80,255,.5),transparent 36%);animation:drift 16s ease-in-out infinite alternate}
+@keyframes drift{to{transform:translate(9%,-7%) rotate(10deg)}}
+@media(prefers-reduced-motion:reduce){.top::before{animation:none}}
+.top .in{position:relative;max-width:1240px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:12px 32px}
 h1{font:400 clamp(40px,6vw,60px)/1.02 Anton,Impact,sans-serif;margin:0}
 .top p{margin:0;max-width:34em;font-size:17px;color:#d9dce2}
 .work{max-width:1240px;margin:0 auto;display:grid;gap:28px}
@@ -207,87 +210,124 @@ const fmt=n=>Math.round(n).toLocaleString('en-US');
 
 const W=1080,H=1920,M=90,WHITE='#ffffff',INK='#111214';
 const cv=document.createElement('canvas');cv.width=W;cv.height=H;const c=cv.getContext('2d');
-const F={big:'Anton, Impact, "Arial Narrow Bold", sans-serif',txt:'Archivo, "Helvetica Neue", Arial, sans-serif',mono:'"IBM Plex Mono", Menlo, Consolas, monospace'};
-function set(font,color,align){c.font=font;c.fillStyle=color;c.textAlign=align||'left'}
+const F={big:'"Archivo Black", Archivo, "Arial Black", Impact, sans-serif',txt:'Archivo, "Helvetica Neue", Arial, sans-serif',mono:'"IBM Plex Mono", Menlo, Consolas, monospace'};
+const GRAIN=(()=>{const g=document.createElement('canvas');g.width=g.height=240;const x=g.getContext('2d'),im=x.createImageData(240,240);for(let i=0;i<im.data.length;i+=4){const v=Math.random()*255|0;im.data[i]=im.data[i+1]=im.data[i+2]=v;im.data[i+3]=255}x.putImageData(im,0,0);return g})();
+const rgba=(a,o)=>`rgba(${a[0]},${a[1]},${a[2]},${o})`;
+function set(font,color,align){c.font=font;c.fillStyle=color;c.textAlign=align||'center'}
 function lines(s,font,maxW){c.font=font;const out=[];let cur='';for(const w of String(s).split(' ')){const t=cur?cur+' '+w:w;if(c.measureText(t).width>maxW&&cur){out.push(cur);cur=w}else cur=t}if(cur)out.push(cur);return out}
-function big(s,y,max,color){let z=max;c.font=`${z}px ${F.big}`;while(c.measureText(s).width>W-2*M&&z>60){z-=4;c.font=`${z}px ${F.big}`}set(`${z}px ${F.big}`,color);c.fillText(s,M,y);return z}
-function bigWrap(s,y,max,color,maxLines){let z=max,ls;for(;z>56;z-=6){const font=`${z}px ${F.big}`;ls=lines(s,font,W-2*M);if(ls.length<=(maxLines||3)&&ls.every(l=>{c.font=font;return c.measureText(l).width<=W-2*M}))break}set(`${z}px ${F.big}`,color);ls.forEach((l,k)=>c.fillText(l,M,y+k*z*1.04));return y+(ls.length-1)*z*1.04}
-function para(s,y,size,weight,color,maxW,x){const font=`${weight} ${size}px ${F.txt}`;const ls=lines(s,font,maxW||W-2*M);set(font,color);ls.forEach((l,k)=>c.fillText(l,x||M,y+k*size*1.28));return y+(ls.length-1)*size*1.28}
-function chrome(i,n,bg,ink){c.fillStyle=bg;c.fillRect(0,0,W,H);set(`800 40px ${F.txt}`,ink);c.fillText('Shift Wrapped',M,140);set(`700 36px ${F.txt}`,ink,'right');c.fillText(`${i} / ${n}`,W-M,140);c.globalAlpha=.35;c.fillStyle=ink;c.fillRect(M,H-160,W-2*M,3);c.globalAlpha=1;set(`600 36px ${F.txt}`,ink);c.fillText(`Make yours free · ${CONFIG.site}`,M,H-92)}
-function slip(x,y,w,h){c.beginPath();c.moveTo(x,y);c.lineTo(x+w,y);c.lineTo(x+w,y+h);for(let zx=x+w;zx>x;zx-=30){c.lineTo(zx-15,y+h+16);c.lineTo(Math.max(x,zx-30),y+h)}c.closePath()}
-function paper(x,y,w,h){c.fillStyle='rgba(0,0,0,.24)';slip(x+16,y+20,w,h);c.fill();c.fillStyle=WHITE;slip(x,y,w,h);c.fill()}
-function ticket(y,rows,accent){
-  const x=M,w=W-2*M,rh=76,head=104,h=head+rows.length*rh+30;paper(x,y,w,h);
-  set(`800 40px ${F.txt}`,accent);c.fillText('Guest check',x+40,y+66);
-  set(`600 32px ${F.mono}`,INK,'right');c.fillText('No. 2026',x+w-40,y+64);
-  c.fillStyle=accent;c.fillRect(x+40,y+head-16,w-80,5);
-  rows.forEach((r,k)=>{const yy=y+head+k*rh+50;
-    c.fillStyle='rgba(30,60,120,.18)';c.fillRect(x+40,yy+22,w-80,2);
-    set(`500 34px ${F.mono}`,INK);c.fillText(r[0],x+40,yy);const lw=c.measureText(r[0]).width;
-    set(`600 34px ${F.mono}`,INK,'right');const v=String(r[1]);c.fillText(v,x+w-40,yy);const vw=c.measureText(v).width;
-    c.fillStyle='rgba(17,18,20,.45)';for(let dx=x+40+lw+18;dx<x+w-40-vw-14;dx+=16)c.fillRect(dx,yy-8,4,4)});
-  return y+h+16;
+/* THEMES: deep base, soft glows, grain. Each card its own colour world. */
+const T={
+  cover:{base:'#0a0c1c',ink:WHITE,glows:[[150,1800,1000,[255,140,30],.85],[1000,220,760,[214,40,140],.7],[980,1250,620,[40,80,255],.55]],num:['#ffffff','#ffd49a'],acc:'#ffb547'},
+  hours:{base:'#0b1fa0',ink:WHITE,glows:[[540,2150,1250,[60,210,255],.9],[540,-250,900,[4,8,60],.85],[1080,900,600,[90,60,255],.45]],num:['#ffffff','#bdeeff'],acc:'#9fe6ff',icon:'#1b3fd8'},
+  miles:{base:'#05071a',ink:WHITE,dots:true,glows:[[1050,-50,800,[130,40,210],.75],[0,1950,850,[0,190,200],.6]],num:['#ffffff','#a6f4ff'],acc:'#7ef0ff'},
+  shift:{base:'#ffe46e',ink:'#1d1305',light:true,glows:[[0,1950,1300,[255,140,10],.9],[540,350,750,[255,252,225],.9],[1100,1100,500,[255,190,40],.5]],num:['#e2601c','#a3340a'],acc:'#a3340a'},
+  type:{base:'#12051f',ink:WHITE,glows:[[1100,380,820,[255,40,150],.7],[0,1750,950,[255,175,0],.6],[150,250,600,[110,40,255],.6]],num:['#ffd84d','#ff5fa8'],acc:'#ffc533'},
+  fame:{base:'#2a0611',ink:WHITE,glows:[[1050,1850,1050,[255,95,55],.8],[0,180,850,[225,20,70],.7]],num:['#ffffff','#ffc1b0'],acc:'#ffc94d',acc2:'#ff86bd'},
+  weird:{base:'#04261f',ink:WHITE,glows:[[1080,1750,950,[140,255,90],.6],[0,250,850,[0,185,160],.7]],num:['#ffffff','#d6ffb8'],acc:'#b8ff6a'},
+  money:{base:'#03170f',ink:WHITE,glows:[[540,2000,1100,[255,190,40],.75],[0,0,900,[0,200,120],.6]],num:['#fff3c2','#ffc533'],acc:'#ffd25c'},
+  recap:{base:'#0b0b16',ink:WHITE,glows:[[0,1950,1050,[60,90,255],.8],[1080,1650,750,[255,120,30],.6],[1080,0,750,[200,40,160],.6]],num:['#ffffff','#c8e9ff'],acc:'#ffb547',acc2:'#ff7ab6',acc3:'#7ef0ff'},
+  cta:{base:'#081038',ink:WHITE,glows:[[540,2000,1250,[35,64,216],.95],[1080,0,750,[60,200,255],.5]],num:['#ffffff','#bfe0ff'],acc:'#9fd0ff'}
+};
+function backdrop(t){
+  c.fillStyle=t.base;c.fillRect(0,0,W,H);
+  t.glows.forEach(([x,y,r,col,o])=>{const g=c.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,rgba(col,o));g.addColorStop(.55,rgba(col,o*.35));g.addColorStop(1,rgba(col,0));c.fillStyle=g;c.fillRect(0,0,W,H)});
+  if(t.dots){for(let y=40;y<H;y+=28)for(let x=20;x<W;x+=28){const edge=Math.abs(x-W/2)/(W/2);const a=Math.pow(edge,2.2)*(.35+Math.random()*.65);if(a<.05)continue;const r=Math.random();c.fillStyle=r>.97?`rgba(255,80,200,${a})`:r>.85?`rgba(120,240,255,${a})`:`rgba(90,120,255,${a*.8})`;c.beginPath();c.arc(x,y,r>.97?6:4.5,0,7);c.fill()}}
+  if(!t.light){const v=c.createRadialGradient(W/2,H*.45,H*.25,W/2,H*.5,H*.8);v.addColorStop(0,'rgba(0,0,0,0)');v.addColorStop(1,'rgba(0,0,0,.45)');c.fillStyle=v;c.fillRect(0,0,W,H)}
+  c.save();c.globalAlpha=t.light?.1:.09;c.globalCompositeOperation='overlay';c.fillStyle=c.createPattern(GRAIN,'repeat');c.fillRect(0,0,W,H);c.restore();
 }
-function note(y,label,text,accent){
-  const x=M,w=W-2*M,font=`600 48px ${F.txt}`,ls=lines(text,font,w-80),h=100+ls.length*62+24;paper(x,y,w,h);
-  set(`800 40px ${F.txt}`,accent);c.fillText(label,x+40,y+64);c.fillStyle=accent;c.fillRect(x+40,y+84,w-80,5);
-  set(font,INK);ls.forEach((l,k)=>c.fillText(l,x+40,y+150+k*62));return y+h+60;
+function chrome(i,n,t){
+  backdrop(t);const ink=t.ink,gap=10,sw=(W-2*M-gap*(n-1))/n;
+  for(let k=0;k<n;k++){c.globalAlpha=k<i?.95:.28;c.fillStyle=ink;c.beginPath();c.roundRect(M+k*(sw+gap),72,sw,8,4);c.fill()}c.globalAlpha=1;
+  set(`800 36px ${F.txt}`,ink);c.fillText('Shift Wrapped',W/2,160);
+  c.globalAlpha=.85;set(`600 34px ${F.txt}`,ink);c.fillText(`Make yours free · ${CONFIG.site}`,W/2,H-90);c.globalAlpha=1;
 }
-function plate(x,y,tint){c.fillStyle='rgba(0,0,0,.25)';c.beginPath();c.arc(x+8,y+12,64,0,7);c.fill();c.fillStyle=WHITE;c.beginPath();c.arc(x,y,64,0,7);c.fill();c.strokeStyle=tint;c.lineWidth=5;c.beginPath();c.arc(x,y,42,0,7);c.stroke()}
-function stamp(x,y,ink){c.save();c.translate(x,y);c.rotate(-.2);c.strokeStyle=ink;c.lineWidth=10;c.beginPath();c.arc(0,0,150,0,7);c.stroke();c.lineWidth=4;c.beginPath();c.arc(0,0,124,0,7);c.stroke();set(`800 44px ${F.txt}`,ink,'center');c.fillText('Certified',0,-14);set(`76px ${F.big}`,ink,'center');c.fillText('2026',0,74);c.restore()}
-
+function head(s,y,size,color,weight){const font=`${weight||800} ${size}px ${F.txt}`;const ls=lines(s,font,W-2*M);set(font,color);ls.forEach((l,k)=>c.fillText(l,W/2,y+k*size*1.14));return y+(ls.length-1)*size*1.14}
+function grad(y0,y1,cols){const g=c.createLinearGradient(0,y0,0,y1);g.addColorStop(0,cols[0]);g.addColorStop(1,cols[1]);return g}
+/* huge slanted numeral, gradient fill, soft glow; fits the width */
+function numeral(s,y,max,t,maxW){let z=max;const mw=maxW||W-2*M;c.font=`${z}px ${F.big}`;while(c.measureText(s).width+z*.15>mw&&z>80){z-=6;c.font=`${z}px ${F.big}`}
+  c.save();c.translate(W/2,y);c.transform(1,0,-.13,1,0,0);c.textAlign='center';c.font=`${z}px ${F.big}`;
+  c.shadowColor=t.light?'rgba(120,40,0,.25)':rgba([255,255,255],.25);c.shadowBlur=t.light?0:40;c.shadowOffsetY=t.light?10:0;
+  c.fillStyle=grad(-z*.75,0,t.num);c.fillText(s,0,0);c.restore();return z}
+function bigWrap(s,y,max,fill,maxLines,minZ){let z=max,ls;for(;z>(minZ||56);z-=6){const font=`${z}px ${F.big}`;ls=lines(s,font,W-2*M);if(ls.length<=(maxLines||3)&&ls.every(l=>c.measureText(l).width<=W-2*M))break}
+  c.font=`${z}px ${F.big}`;c.textAlign='center';const lh=z*1.08;c.fillStyle=typeof fill==='function'?fill(y-z*.8,y+(ls.length-1)*lh):fill;ls.forEach((l,k)=>c.fillText(l,W/2,y+k*lh));return y+(ls.length-1)*lh}
+function glass(x,y,w,h,t,r){c.save();c.beginPath();c.roundRect(x,y,w,h,r||34);c.fillStyle=t.light?'rgba(255,255,255,.5)':'rgba(255,255,255,.08)';c.fill();c.lineWidth=3;c.strokeStyle=t.light?'rgba(60,30,0,.18)':'rgba(255,255,255,.38)';c.stroke();c.restore()}
+function fit(s,maxW,start,family,weight,min){let z=start;const f=()=>`${weight||''} ${z}px ${family}`.trim();c.font=f();while(c.measureText(s).width>maxW&&z>(min||24)){z-=2;c.font=f()}return f()}
+function verdict(s,y,t,size){c.save();c.globalAlpha=.96;const r=head(s,y,size||56,t.ink,500);c.restore();return r}
+function icon(kind,x,y,t){c.save();c.fillStyle='#fff';c.beginPath();c.arc(x,y,58,0,7);c.fill();c.lineWidth=7;c.strokeStyle=t.icon||t.base;c.beginPath();c.arc(x,y,48,0,7);c.stroke();c.strokeStyle=INK;c.fillStyle=t.icon||t.base;c.lineCap='round';
+  if(kind==='clock'){c.lineWidth=7;c.beginPath();c.moveTo(x,y);c.lineTo(x,y-28);c.moveTo(x,y);c.lineTo(x+20,y+12);c.stroke();c.fillStyle='#ff6a1a';c.beginPath();c.arc(x,y,7,0,7);c.fill()}
+  if(kind==='cal'){c.beginPath();c.roundRect(x-30,y-24,60,52,8);c.fill();c.fillStyle='#fff';c.fillRect(x-24,y-8,48,30);c.fillStyle=t.icon||t.base;[[-12,4],[4,4],[-12,15],[4,15]].forEach(([a,b])=>c.fillRect(x+a,y+b,8,7))}
+  if(kind==='double'){c.lineWidth=8;c.beginPath();c.moveTo(x-24,y-12);c.lineTo(x+22,y-12);c.moveTo(x+10,y-24);c.lineTo(x+24,y-12);c.lineTo(x+10,y);c.moveTo(x+24,y+14);c.lineTo(x-22,y+14);c.moveTo(x-10,y+2);c.lineTo(x-24,y+14);c.lineTo(x-10,y+26);c.stroke()}
+  c.restore()}
+function iconRow(y,kind,label,value,t){const x=W/2-250;icon(kind,x,y,t);set(`800 50px ${F.txt}`,t.ink,'left');c.fillText(label,x+92,y-6);c.globalAlpha=.9;set(`500 40px ${F.txt}`,t.ink,'left');c.fillText(value,x+92,y+44);c.globalAlpha=1}
+function bubble(x,y,r,col,o,top,bottom,ink){c.fillStyle=rgba(col,o);c.beginPath();c.arc(x,y,r,0,7);c.fill();set(fit(top,r*1.5,Math.min(90,r*.62),F.big),ink);c.fillText(top,x,y+r*.08);set(`700 ${Math.max(28,Math.round(r*.2))}px ${F.txt}`,ink);c.fillText(bottom,x,y+r*.08+Math.max(34,r*.26))}
+function stamp(x,y,ink,s){c.save();c.translate(x,y);c.scale(s||1,s||1);c.rotate(-.2);c.strokeStyle=ink;c.lineWidth=10;c.beginPath();c.arc(0,0,150,0,7);c.stroke();c.lineWidth=4;c.beginPath();c.arc(0,0,124,0,7);c.stroke();set(`800 44px ${F.txt}`,ink);c.fillText('Certified',0,-14);set(`70px ${F.big}`,ink);c.fillText('2026',0,72);c.restore()}
+function panelNote(y,label,text,lc,t){const x=M,w=W-2*M,font=`600 46px ${F.txt}`,ls=lines(text,font,w-96),h=118+ls.length*60+30;glass(x,y,w,h,t);
+  set(`800 34px ${F.txt}`,lc,'left');c.fillText(label.toUpperCase(),x+48,y+70);set(font,t.ink,'left');ls.forEach((l,k)=>c.fillText(l,x+48,y+140+k*60));return y+h+40}
+function tile(x,y,w,h,t,label,value,fill,maxZ){glass(x,y,w,h,t,30);c.globalAlpha=.88;set(`700 28px ${F.txt}`,t.ink);c.fillText(label.toUpperCase(),x+w/2,y+58);c.globalAlpha=1;
+  c.font=fit(value,w-48,maxZ||110,F.big,'',30);c.textAlign='center';const z=parseInt(c.font);c.fillStyle=fill||t.ink;c.fillText(value,x+w/2,y+58+(h-58)/2+z*.38)}
+const V={
+  hours:h=>h>=2200?'You basically live there.':h>=1500?'Your car drives there on its own.':h>=800?'Every one of them earned.':'Short year. Still counts.',
+  miles:m=>m>=900?'Your shoes deserve a raise.':m>=400?'All of it carrying plates.':'Every step a refill.',
+  shift:{'Friday night':'You live for the Friday rush.','Saturday night':'Saturdays pay the rent.','Sunday brunch':'Mimosas are your love language.','Weekday lunch':'Fast tables, fast cash.','Late-night close':'You own last call.','Holiday rush':'Chaos is your comfort zone.'}
+};
 const CARDS={
-  cover(d,i,n){const bg='#2340d8';chrome(i,n,bg,WHITE);big('My 2026',470,300,WHITE);big('in shifts',780,300,WHITE);
-    const role=d.role.toLowerCase();para(d.name?`${d.name}'s year as a ${role}`:`A year as a ${role}`,890,58,700,WHITE);
-    const y=ticket(1000,[['Shifts worked',fmt(d.shifts)],['Hours on the clock',fmt(d.hours)],['Best shift',d.best],['Busiest month',d.month]],bg);
-    set(`800 56px ${F.txt}`,WHITE);c.fillText('Swipe for the rest →',M,Math.min(y+110,H-230));
+  cover(d,i,n){const t=T.cover;chrome(i,n,t);head('Your year on the floor',330,52,t.ink,700);
+    numeral('2026',700,330,t);bigWrap('in shifts',850,150,t.ink,1);
+    const role=d.role.toLowerCase();c.globalAlpha=.92;head(d.name?`${d.name}'s year as a ${role}`:`A year as a ${role}`,960,48,t.ink,600);c.globalAlpha=1;
+    const gw=(W-2*M-40)/3;[['Shifts',fmt(d.shifts)],['Hours',fmt(d.hours)],['Doubles',fmt(d.doubles)]].forEach(([l,v],k)=>tile(M+k*(gw+20),1070,gw,250,t,l,v,null,96));
+    glass(M,1350,W-2*M,190,t);c.globalAlpha=.88;set(`700 28px ${F.txt}`,t.ink);c.fillText('BEST SHIFT · BUSIEST MONTH',W/2,1408);c.globalAlpha=1;set(fit(`${d.best} · ${d.month}`,W-2*M-80,62,F.big),t.acc);c.fillText(`${d.best} · ${d.month}`,W/2,1490);
+    set(`800 54px ${F.txt}`,t.acc);c.fillText('Swipe for the rest →',W/2,1680);
     return `My 2026 in shifts. ${fmt(d.shifts)} shifts, best shift ${d.best}.`},
-  hours(d,i,n){chrome(i,n,'#f4b400',INK);para('You spent',360,64,800,INK);big(fmt(d.hours),730,400,INK);big('hours on the clock',940,150,INK);
-    const y=para(`That's ${fmt(d.days)} full days, around the clock.`,1065,58,700,INK);
-    ticket(y+110,[['Shifts',fmt(d.shifts)],['Doubles',fmt(d.doubles)],['Counted from',d.hoursReal?'Paystub':'Estimate']],'#8a6400');
+  hours(d,i,n){const t=T.hours;chrome(i,n,t);head('You clocked in for real',340,64,t.ink);
+    numeral(fmt(d.hours),740,380,t);head('hours on the clock',860,64,t.ink);verdict(`That's ${fmt(d.days)} full days, around the clock.`,960,t,48);
+    iconRow(1150,'clock','Shifts',fmt(d.shifts),t);iconRow(1310,'double','Doubles',fmt(d.doubles),t);iconRow(1470,'cal','Counted from',d.hoursReal?'Your paystub':'Our estimate',t);
+    head(V.hours(d.hours),1690,58,t.ink,500);
     return `${fmt(d.hours)} hours on the clock, ${fmt(d.days)} full days.`},
-  miles(d,i,n){const bg='#0d5c63';chrome(i,n,bg,WHITE);para(d.stepsReal?'Your phone counted about':'Your feet covered about',360,60,800,WHITE);big(fmt(d.miles),730,400,WHITE);big('miles',955,160,WHITE);
-    para(`That's ${fmt(d.marathons)} marathon${d.marathons===1?'':'s'}${d.stepsReal?' this year.':', with your hands full.'}`,1080,58,700,WHITE);
-    c.save();c.strokeStyle=WHITE;c.lineWidth=12;c.lineCap='round';c.setLineDash([2,30]);c.beginPath();
-    for(let t=0;t<=1.001;t+=.01){const x=M+t*(W-2*M),y=1440+Math.sin(t*Math.PI*3)*110;t?c.lineTo(x,y):c.moveTo(x,y)}c.stroke();c.restore();
-    [.17,.5,.83].forEach(t=>plate(M+t*(W-2*M),1440+Math.sin(t*Math.PI*3)*110,bg));
-    set(`500 36px ${F.txt}`,WHITE);c.fillText(d.stepsReal?`From the Health app: ${fmt(d.steps)} steps a day.`:'Estimate: about 1,800 steps an hour on shift.',M,H-220);
+  miles(d,i,n){const t=T.miles;chrome(i,n,t);head(d.stepsReal?'Your phone counted about':'Your feet covered about',420,62,t.ink);
+    numeral(fmt(d.miles),860,420,t,W-2*M-80);head('miles',990,80,t.ink);verdict(`That's ${fmt(d.marathons)} marathon${d.marathons===1?'':'s'}${d.stepsReal?' this year.':', with your hands full.'}`,1110,t,52);
+    head(V.miles(d.miles),1420,60,t.acc,800);c.globalAlpha=.8;head(d.stepsReal?`From the Health app: ${fmt(d.steps)} steps a day.`:'Estimate: about 1,800 steps an hour on shift.',1720,34,t.ink,500);c.globalAlpha=1;
     return `About ${fmt(d.miles)} miles, ${fmt(d.marathons)} marathons.`},
-  shift(d,i,n){const bg='#5b2a86';chrome(i,n,bg,WHITE);para('Your money shift',360,60,800,WHITE);
-    let y=bigWrap(d.best,640,300,WHITE);y=para(`Busiest month: ${d.month}.`,y+120,58,700,WHITE);
-    ticket(y+100,[['Best shift',d.best],['Busiest month',d.month],['Doubles picked up',fmt(d.doubles)]],bg);
+  shift(d,i,n){const t=T.shift;chrome(i,n,t);head('Your money shift',360,62,t.ink);
+    const y=bigWrap(d.best,560,190,(a,b)=>grad(a,b,t.num),2);head(V.shift[d.best]||'That shift paid the bills.',y+120,54,t.ink,600);
+    const by=y+560;bubble(W/2+30,by,240,[0,150,170],.78,fmt(d.shifts),'shifts',WHITE);bubble(W/2-250,by-160,150,[226,90,30],.85,d.month.slice(0,3),'busiest',WHITE);bubble(W/2+280,by-220,125,[214,40,140],.8,fmt(d.doubles),'doubles',WHITE);
     return `Money shift: ${d.best}. Busiest month: ${d.month}.`},
-  type(d,i,n){const gold='#ffc533';chrome(i,n,INK,WHITE);para('Your shift personality',360,60,800,WHITE);
-    let y=bigWrap(d.type.name,580,200,gold);para(d.type.line,y+120,54,500,WHITE);
-    stamp(W-250,H-430,gold);set(`800 58px ${F.txt}`,gold);c.fillText('Tag your crew.',M,H-330);c.fillText('Which one are they?',M,H-256);
+  type(d,i,n){const t=T.type;chrome(i,n,t);head('Your shift personality',380,60,t.ink);
+    const y=bigWrap(d.type.name,620,170,(a,b)=>grad(a,b,t.num),3);c.globalAlpha=.95;const ye=head(d.type.line,y+140,52,t.ink,500);c.globalAlpha=1;
+    stamp(W/2,Math.min(Math.max(ye+235,H-560),H-505),t.acc,ye+235>H-505?.85:1);set(`800 56px ${F.txt}`,t.acc);c.fillText('Tag your crew.',W/2,H-280);c.fillText('Which one are they?',W/2,H-210);
     return `${d.type.name}. ${d.type.line}`},
-  fame(d,i,n){const bg='#ff7a1a';chrome(i,n,bg,INK);para('2026 awards',360,60,800,INK);
-    let y=bigWrap('The best and the worst',560,170,INK,2)+90;
-    if(d.fame)y=note(y,'Hall of fame',d.fame,'#c25400');
-    if(d.shame)note(y,'Hall of shame',d.shame,INK);
-    set(`500 36px ${F.txt}`,INK);c.fillText('Names changed to protect the guilty.',M,H-220);
+  fame(d,i,n){const t=T.fame;chrome(i,n,t);head('2026 awards',340,60,t.ink);
+    let y=bigWrap('The best and the worst',520,130,(a,b)=>grad(a,b,t.num),2)+110;
+    if(d.fame)y=panelNote(y,'Hall of fame',d.fame,t.acc,t);if(d.shame)panelNote(y,'Hall of shame',d.shame,t.acc2,t);
+    c.globalAlpha=.8;head('Names changed to protect the guilty.',H-210,36,t.ink,500);c.globalAlpha=1;
     return `Hall of fame: ${d.fame}. Hall of shame: ${d.shame}.`},
-  weird(d,i,n){chrome(i,n,'#bfe8cf',INK);para('Weirdest request of 2026',360,60,800,INK);
-    const y=bigWrap(`“${d.weird}”`,620,200,INK,4);para('Yes, someone really asked.',y+130,58,700,INK);
+  weird(d,i,n){const t=T.weird;chrome(i,n,t);head('Weirdest request of 2026',380,60,t.ink);
+    const y=bigWrap(`“${d.weird}”`,640,170,(a,b)=>grad(a,b,t.num),5);head('Yes, someone really asked.',y+150,60,t.acc,800);
     return `Weirdest request: ${d.weird}`},
-  money(d,i,n){chrome(i,n,'#9fd3ff',INK);para('You took home',360,64,800,INK);big('$'+fmt(d.total),730,400,INK);big('in tips',955,160,INK);
-    const y=para(`Best night: $${fmt(d.bestnight)}.`,1080,58,700,INK);
-    ticket(y+110,[['Tips this year',`$${fmt(d.total)}`],['Shifts',fmt(d.shifts)],['Best night',`$${fmt(d.bestnight)}`]],'#1f5fa8');
+  money(d,i,n){const t=T.money;chrome(i,n,t);head('You took home',380,64,t.ink);numeral('$'+fmt(d.total),800,380,t);head('in tips',930,72,t.ink);
+    verdict(`Best night: $${fmt(d.bestnight)}.`,1040,t,54);const gw=(W-2*M-20)/2;tile(M,1180,gw,260,t,'Tips a shift',`$${fmt(d.shifts?d.total/d.shifts:0)}`,t.acc,100);tile(M+gw+20,1180,gw,260,t,'Shifts',fmt(d.shifts),t.acc,100);
+    head('Every dollar of it earned.',1620,56,t.ink,500);
     return `$${fmt(d.total)} in tips. Best night $${fmt(d.bestnight)}.`},
-  cta(d,i,n){const blue='#2340d8',k=CONFIG.cta;chrome(i,n,WHITE,INK);para(k.kicker,360,60,800,INK);
-    let y=bigWrap(k.head,600,220,blue);y=para(k.body,y+120,50,500,INK);
-    const by=y+80;c.fillStyle=blue;c.beginPath();c.roundRect(M,by,W-2*M,200,28);c.fill();
-    set(`800 50px ${F.txt}`,WHITE);c.fillText(k.label,M+44,by+86);set(`600 34px ${F.mono}`,WHITE);c.fillText(k.url,M+44,by+150);
-    set(`500 36px ${F.txt}`,INK);c.fillText(k.fine,M,H-220);
+  recap(d,i,n){const t=T.recap;chrome(i,n,t);head('My year, rung up',310,72,t.ink);const x=M,w=W-2*M,g=20,hw=(w-g)/2;
+    glass(x,380,w,300,t);c.save();c.translate(0,0);numeral(fmt(d.hours),555,190,t,w-80);c.restore();c.globalAlpha=.9;set(`700 30px ${F.txt}`,t.ink);c.fillText('HOURS ON THE CLOCK',W/2,645);c.globalAlpha=1;
+    tile(x,710,hw,240,t,'Miles walked',fmt(d.miles),t.acc3,96);tile(x+hw+g,710,hw,240,t,'Shifts',fmt(d.shifts),t.acc3,96);
+    tile(x,980,w,240,t,'Shift personality',d.type.name,null,84);
+    tile(x,1250,hw,240,t,'Money shift',d.best,t.acc,80);tile(x+hw+g,1250,hw,240,t,'Busiest month',d.month,t.acc2,80);
+    if(d.money)tile(x,1520,w,200,t,'Tips this year','$'+fmt(d.total),t.acc,90);else{set(`800 52px ${F.txt}`,t.acc);c.fillText('Screenshot this one ↑',W/2,1640)}
+    return `My year rung up: ${fmt(d.hours)} hours, ${fmt(d.miles)} miles, ${fmt(d.shifts)} shifts, ${d.type.name}.`},
+  cta(d,i,n){const t=T.cta,k=CONFIG.cta;chrome(i,n,t);head(k.kicker,360,58,t.ink,700);
+    let y=bigWrap(k.head,600,150,(a,b)=>grad(a,b,t.num),3);y=head(k.body,y+130,48,t.ink,500);
+    const by=y+90;c.fillStyle=WHITE;c.beginPath();c.roundRect(M,by,W-2*M,210,40);c.fill();
+    set(`800 52px ${F.txt}`,'#1b3fd8');c.fillText(k.label,W/2,by+92);set(`600 36px ${F.mono}`,'#1b3fd8');c.fillText(k.url,W/2,by+156);
+    c.globalAlpha=.8;head(k.fine,H-210,36,t.ink,500);c.globalAlpha=1;
     return `${k.head} ${k.label}: ${k.url}`}
 };
 
 const deck=$('deck');let busy=false,again=false,timer;
 async function render(){
   if(busy){again=true;return}busy=true;
-  try{await Promise.race([Promise.all(['100px Anton','800 40px Archivo','600 40px Archivo','500 40px Archivo','600 34px "IBM Plex Mono"'].map(f=>document.fonts.load(f))),new Promise(r=>setTimeout(r,2500))])}catch(e){}
+  try{await Promise.race([Promise.all(['100px "Archivo Black"','100px Anton','800 40px Archivo','600 40px Archivo','500 40px Archivo','600 34px "IBM Plex Mono"'].map(f=>document.fonts.load(f))),new Promise(r=>setTimeout(r,2500))])}catch(e){}
   const d=read();
-  const order=['cover','hours','miles','shift','type'].concat(d.fame||d.shame?['fame']:[],d.weird?['weird']:[],d.money?['money']:[],['cta']);
+  const order=['cover','hours','miles','shift','type'].concat(d.fame||d.shame?['fame']:[],d.weird?['weird']:[],d.money?['money']:[],['recap','cta']);
   const keep=deck.scrollLeft;
   deck.innerHTML=order.map(()=>'<figure class="slide"><img alt=""></figure>').join('');
   const imgs=deck.querySelectorAll('img');
